@@ -986,3 +986,6 @@ body.light-mode .trailer-container h3 {
 body.light-mode .trailer-container > div {
   box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
 }
+body.light-mode .hero-video {
+  display: none !important; 
+}

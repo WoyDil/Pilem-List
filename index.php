@@ -6,6 +6,17 @@ $all    = $pdo->query("SELECT * FROM films ORDER BY id")->fetchAll();
 $top    = $pdo->query("SELECT * FROM films ORDER BY rating DESC LIMIT 6")->fetchAll();
 $newest = $pdo->query("SELECT * FROM films ORDER BY created_at DESC, id DESC LIMIT 6")->fetchAll();
 $hero   = $top[0] ?? null;
+$hero_video_id = '';
+if ($hero && !empty($hero['trailer_url'])) {
+    $trailer = trim($hero['trailer_url']);
+    if (strpos($trailer, 'youtu') !== false) {
+        $parts = explode('/', rtrim($trailer, '/'));
+        $hero_video_id = end($parts);
+        $hero_video_id = explode('?', $hero_video_id)[0];
+    } else {
+        $hero_video_id = $trailer;
+    }
+}
 $flash  = flash();
 
 require __DIR__ . '/includes/header.php';
@@ -17,14 +28,16 @@ require __DIR__ . '/includes/header.php';
 <div class="hero" style="--hc:<?= e($hero['color']) ?>">
   
   <!-- Video YouTube -->
+  <?php if (!empty($hero_video_id)): ?>
+  <!-- Video hanya muncul kalau film hero punya trailer -->
   <iframe class="hero-video" 
-    src="https://www.youtube.com/embed/JfVOs4VSpmA?autoplay=1&mute=1&loop=1&playlist=JfVOs4VSpmA&controls=0&showinfo=0&rel=0&modestbranding=1" 
+    src="https://www.youtube.com/embed/<?= e($hero_video_id) ?>?autoplay=1&mute=1&loop=1&playlist=<?= e($hero_video_id) ?>&controls=0&showinfo=0&rel=0&modestbranding=1" 
     frameborder="0" 
     allow="autoplay; encrypted-media" 
     allowfullscreen>
   </iframe>
+  <?php endif; ?>
 
-  <!-- Konten Teks -->
   <div class="hero-content">
     <h1><?= e($hero['title']) ?></h1>
     <p><span class="star">★ <?= e($hero['rating']) ?></span> · <?= e($hero['genre']) ?></p>
