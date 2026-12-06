@@ -1,7 +1,6 @@
-<<<<<<< HEAD
 # Pilem List – Website Film (PHP + SQLite)
 
-Website bergaya Netflix dengan halaman Home, Rating, Genre, detail film
+Website film dengan halaman Home, Rating, Genre, detail film
 (rating, sinopsis, pemeran), serta login dan CRUD film untuk admin.
 
 ## Cara menjalankan
@@ -22,8 +21,6 @@ Database SQLite dibuat otomatis di `data/pilemlist.sqlite` saat pertama dibuka.
 Tidak perlu import SQL atau setting MySQL.
 
 ## Akun
-**Admin** (bisa kelola film): `admin` / `admin123`
-
 **User**: daftar sendiri lewat halaman `register.php` (menu Daftar). User biasa hanya bisa melihat film, tidak bisa masuk ke halaman admin.
 
 Database lama otomatis dimigrasi (kolom `role` ditambahkan).
@@ -56,4 +53,3 @@ Jika di-hosting publik, pakai HTTPS dan blok akses web ke folder `data/`.
 Project akhir Pemrograman Web Anggota :  
 MUHAMMAD FADHIL ARRASYID  
 MUHAMMAD FARID ALFARIDZI
->>>>>>> e09764b5f457b2be37a2d5f95b4e7e202244fffa

@@ -4,7 +4,8 @@ require __DIR__ . '/../config.php';
 require_admin();
 
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
-$data = ['title'=>'','genre'=>'','rating'=>'','year'=>'','synopsis'=>'','cast_list'=>'','color'=>'#9b1c2c','poster_url'=>''];
+// Tambahkan trailer_url di array data default
+$data = ['title'=>'','genre'=>'','rating'=>'','year'=>'','synopsis'=>'','cast_list'=>'','color'=>'#9b1c2c','poster_url'=>'','trailer_url'=>''];
 
 if ($id) {
     $st = $pdo->prepare("SELECT * FROM films WHERE id = ?");
@@ -18,7 +19,8 @@ $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    foreach (['title','genre','rating','year','synopsis','cast_list','color','poster_url'] as $k) {
+    // Tambahkan trailer_url di perulangan
+    foreach (['title','genre','rating','year','synopsis','cast_list','color','poster_url','trailer_url'] as $k) {
         $data[$k] = trim($_POST[$k] ?? '');
     }
     if ($data['title'] === '') $errors[] = 'Judul wajib diisi.';
@@ -29,14 +31,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($data['poster_url'] !== '' && !preg_match('#^https?://#i', $data['poster_url'])) $errors[] = 'URL poster harus diawali http:// atau https://';
 
     if (!$errors) {
+        // Tambahkan $data['trailer_url'] ke dalam array $vals
         $vals = [$data['title'], $data['genre'], (float)$data['rating'], $data['year'] === '' ? null : (int)$data['year'],
-                 $data['synopsis'], $data['cast_list'], $data['color'], $data['poster_url'] ?: null];
+                 $data['synopsis'], $data['cast_list'], $data['color'], $data['poster_url'] ?: null, $data['trailer_url'] ?: null];
+        
         if ($id) {
-            $st = $pdo->prepare("UPDATE films SET title=?, genre=?, rating=?, year=?, synopsis=?, cast_list=?, color=?, poster_url=? WHERE id=?");
+            // Update query dengan trailer_url
+            $st = $pdo->prepare("UPDATE films SET title=?, genre=?, rating=?, year=?, synopsis=?, cast_list=?, color=?, poster_url=?, trailer_url=? WHERE id=?");
             $st->execute(array_merge($vals, [$id]));
             flash('Film berhasil diperbarui.');
         } else {
-            $st = $pdo->prepare("INSERT INTO films (title, genre, rating, year, synopsis, cast_list, color, poster_url) VALUES (?,?,?,?,?,?,?,?)");
+            // Insert query dengan trailer_url
+            $st = $pdo->prepare("INSERT INTO films (title, genre, rating, year, synopsis, cast_list, color, poster_url, trailer_url) VALUES (?,?,?,?,?,?,?,?,?)");
             $st->execute($vals);
             flash('Film berhasil ditambahkan.');
         }
@@ -62,6 +68,10 @@ require __DIR__ . '/../includes/header.php';
       <label>Warna poster<input type="color" name="color" value="<?= e($data['color']) ?>"></label>
     </div>
     <label>URL gambar poster (opsional)<input type="url" name="poster_url" value="<?= e($data['poster_url']) ?>" placeholder="https://…"></label>
+    
+    <!-- INPUT TRAILER BARU DI SINI -->
+    <label>Link Trailer YouTube (opsional)<input type="text" name="trailer_url" value="<?= e($data['trailer_url']) ?>" placeholder="Contoh: JfVOs4VSpmA atau https://youtu.be/JfVOs4VSpmA"></label>
+    
     <label>Sinopsis<textarea name="synopsis" rows="5"><?= e($data['synopsis']) ?></textarea></label>
     <label>Pemeran (pisahkan dengan koma)<input type="text" name="cast_list" value="<?= e($data['cast_list']) ?>" placeholder="Nama A, Nama B, Nama C"></label>
     <div>

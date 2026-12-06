@@ -16,6 +16,13 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS users (
     password TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'user'
 )");
+$cols = array_column($pdo->query("PRAGMA table_info(users)")->fetchAll(), 'name');
+if (!in_array('reset_token', $cols, true)) {
+    $pdo->exec("ALTER TABLE users ADD COLUMN reset_token TEXT");
+}
+if (!in_array('reset_expires', $cols, true)) {
+    $pdo->exec("ALTER TABLE users ADD COLUMN reset_expires DATETIME");
+}
 $pdo->exec("CREATE TABLE IF NOT EXISTS films (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -28,7 +35,19 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS films (
     poster_url TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 )");
-
+$cols = array_column($pdo->query("PRAGMA table_info(films)")->fetchAll(), 'name');
+if (!in_array('trailer_url', $cols, true)) {
+    $pdo->exec("ALTER TABLE films ADD COLUMN trailer_url TEXT");
+}
+$pdo->exec("CREATE TABLE IF NOT EXISTS watchlist (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    film_id INTEGER NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, film_id),
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    FOREIGN KEY(film_id) REFERENCES films(id)
+)");
 // Migrasi: tambah kolom role jika database lama belum punya
 $cols = array_column($pdo->query("PRAGMA table_info(users)")->fetchAll(), 'name');
 if (!in_array('role', $cols, true)) {
@@ -45,7 +64,7 @@ if ((int)$pdo->query("SELECT COUNT(*) FROM users")->fetchColumn() === 0) {
 // Data film contoh
 if ((int)$pdo->query("SELECT COUNT(*) FROM films")->fetchColumn() === 0) {
     $seed = [
-        ['Judul Film 1', 'Aksi', 9.1, 2024, '#9b1c2c'],
+        ['Spiderman apalah itu', 'Aksi', 9.1, 2024, '#9b1c2c'],
         ['Judul Film 2', 'Drama', 8.7, 2023, '#1f5a85'],
         ['Judul Film 3', 'Komedi', 8.2, 2025, '#a8650f'],
         ['Judul Film 4', 'Horor', 7.9, 2022, '#4b2f78'],
