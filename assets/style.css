@@ -766,82 +766,67 @@ body {
   background: var(--ln);
   margin: 8px 0;
 }
+.search-form {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ln);
+  border-radius: 50px;
+  padding: 5px 15px;
+  margin-right: 20px;
+  transition: 0.3s;
+  width: 250px;
+}
+.search-form:focus-within {
+  border-color: #f1c40f;
+  background: rgba(255, 255, 255, 0.1);
+}
+.search-form input {
+  background: transparent !important;
+  border: none !important;
+  color: #fff !important;
+  font-size: 0.9rem !important;
+  padding: 5px !important;
+  margin: 0 !important;
+  width: 100%;
+  outline: none !important;
+}
+.search-form input::placeholder { color: var(--mu); }
+.search-form button {
+  background: transparent;
+  border: none;
+  color: var(--mu);
+  cursor: pointer;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+}
+.search-form button:hover { color: #f1c40f; }
 body.light-mode {
-  --bg: #f8fafc;      /* Background putih kebiruan */
-  --sf: #ffffff;      /* Kartu putih bersih */
-  --tx: #0f172a;      /* Teks jadi biru gelap/hitam */
-  --mu: #64748b;      /* Teks abu-abu */
-  --ln: #e2e8f0;      /* Garis pembatas terang */
-  color-scheme: light;
+  --bg: #e4e6eb;       /* Abu-abu terang (Facebook style) */
+  --sf: #ffffff;       /* Kartu tetap putih bersih */
+  --tx: #050505;       /* Teks hampir hitam */
+  --mu: #65676b;       /* Teks abu-abu medium */
+  --ln: #ced0d4;       /* Garis pembatas */
+  background-color: #e4e6eb !important;
+  color: #050505 !important;
 }
 
-/* Penyesuaian khusus elemen di mode terang */
-body.light-mode header {
-  background: rgba(248, 250, 252, 0.85); /* Navbar putih transparan */
+/* 2. Hero Section (Video TETAP ADA) */
+body.light-mode .hero {
+  background: #000 !important; /* Biarkan video jadi background */
 }
-
-body.light-mode .tnav a:hover,
-body.light-mode .tnav a.on {
-  background: rgba(0, 0, 0, 0.05) !important;
-  color: #0f172a !important;
-}
-
-body.light-mode .profile-btn {
-  background: rgba(0, 0, 0, 0.05);
-  color: #0f172a;
-}
-
-body.light-mode .dropdown-content a {
-  color: #0f172a;
-}
-
-body.light-mode .hero h1,
-body.light-mode .det-info h1,
-body.light-mode .page h1 {
-  color: #b45309; /* Emas agak gelap biar kebaca di background putih */
-  text-shadow: none;
-}
-
-body.light-mode .hero p,
-body.light-mode .det-info p {
-  color: #334155;
-}
-
-body.light-mode .det .poster,
-body.light-mode .poster {
-  background-color: #e2e8f0 !important; /* Warna poster dasar terang */
-}
-
-body.light-mode .box {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-color: #e2e8f0 !important;
-}
-
-body.light-mode .box input {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-body.light-mode {
-  --bg: #f8fafc;
-  --tx: #0f172a;
-  --ln: #e2e8f0;
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-/* 2. Video Tetap Ada (Jangan di-display: none) */
 body.light-mode .hero-video {
   display: block !important;
-  opacity: 0.8 !important; /* Video lebih jelas */
+  opacity: 0.6 !important; /* Video agak transparan biar teks kebaca */
 }
 
-/* 3. Overlay Putih Bersih (Bukan gradasi gelap) */
+/* Gradasi dari Abu terang (bawah) ke transparan (atas) */
 body.light-mode .hero::after {
-  background: linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0.4) 60%, transparent 100%) !important;
+  background: linear-gradient(to top, #e4e6eb 0%, rgba(228, 230, 235, 0.7) 40%, transparent 100%) !important;
 }
 
-/* 4. TEKS HERO: Dibikin Putih + Bayangan Hitam (Biar kebaca di video terang) */
+/* 3. Teks Hero (Putih dengan Bayangan Hitam) */
 body.light-mode .hero h1 {
   color: #ffffff !important; 
   text-shadow: 2px 2px 8px rgba(0,0,0,0.8) !important;
@@ -851,69 +836,153 @@ body.light-mode .hero p {
   text-shadow: 1px 1px 4px rgba(0,0,0,0.8) !important;
 }
 
-/* 5. Tombol Hero */
+/* 4. Tombol Hero */
 body.light-mode .btn {
-  background-color: #0f172a !important;
+  background-color: #050505 !important;
   color: #ffffff !important;
 }
 body.light-mode .btn.g {
-  background-color: rgba(255, 255, 255, 0.8) !important;
-  color: #0f172a !important;
-  border: 1px solid #cbd5e1 !important;
+  background-color: #d8dadf !important;
+  color: #050505 !important;
+  border: 1px solid #ced0d4 !important;
 }
 
-/* 6. Area Film Pilihan (Bawah) Jadi Putih */
+/* 5. Area Film Pilihan */
 body.light-mode main,
 body.light-mode .rowt,
 body.light-mode .sc {
-  background-color: #ffffff !important;
+  background-color: #e4e6eb !important;
 }
-
 body.light-mode .judul-bergaris h2 {
-  color: #0f172a !important;
+  color: #050505 !important;
 }
 body.light-mode .judul-bergaris::after {
-  filter: invert(1) brightness(0.5);
+  filter: invert(1) brightness(0.4); 
 }
 
-/* 7. Kartu Film di Light Mode */
+/* 6. Kartu Film */
 body.light-mode .tile {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid #ced0d4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 body.light-mode .tile small {
-  color: #1e293b !important;
+  color: #050505 !important;
 }
 body.light-mode .poster {
-  background-color: #f1f5f9 !important;
+  background-color: #f0f2f5 !important;
 }
 
-/* 8. Navbar Putih */
+/* 7. Navbar */
 body.light-mode header {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-bottom: 1px solid #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-bottom: 1px solid #ced0d4 !important;
 }
-body.light-mode .tnav a { color: #475569 !important; }
-body.light-mode .tnav a.on { color: #0f172a !important; }
-body.light-mode .logo img { filter: invert(1); } /* Logo jadi hitam */
+body.light-mode .tnav a { color: #65676b !important; }
+body.light-mode .tnav a.on { 
+  color: #050505 !important; 
+  border-bottom: 2px solid #050505 !important;
+}
+body.light-mode .logo img { filter: invert(1); } 
 body.light-mode .profile-btn {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: #f0f2f5;
+  color: #050505;
+  border-color: #ced0d4;
 }
-/* --- Perbaikan Halaman Pengaturan --- */
-.page h1 {
-  text-align: left;
+
+/* 8. Dropdown & Form */
+body.light-mode .dropdown-content {
+  background: #ffffff;
+  border-color: #ced0d4;
 }
-.box label {
-  font-weight: 600;
-  margin-top: 15px;
+body.light-mode .dropdown-content a {
+  color: #050505;
 }
 body.light-mode .box {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #ced0d4 !important;
 }
-body.light-mode .box h3,
-body.light-mode .box p {
-  color: #0f172a !important;
+body.light-mode .box input {
+  background: #f0f2f5 !important;
+  color: #050505 !important;
+  border-color: #ced0d4 !important;
+}
+body.light-mode .search-form {
+  background: #f0f2f5;
+  border-color: #ced0d4;
+}
+body.light-mode .search-form input {
+  color: #050505 !important;
+}
+body.light-mode .det-info h1 {
+  color: #050505 !important; /* Judul jadi hitam */
+  text-shadow: none !important;
+}
+body.light-mode .det-info h3 {
+  color: #b45309 !important; /* Sub-judul (Sinopsis/Pemeran) jadi emas gelap */
+  border-bottom: 1px solid #ced0d4 !important;
+}
+body.light-mode .det-info p {
+  color: #333333 !important; /* Sinopsis jadi abu-abu gelap */
+}
+body.light-mode .det-info .meta {
+  color: #65676b !important; /* Info rating/genre */
+}
+body.light-mode .cast span {
+  background: #ffffff !important;
+  color: #050505 !important;
+  border: 1px solid #ced0d4 !important;
+}
+
+/* --- 2. Halaman Rating (rating.php) --- */
+body.light-mode .rk {
+  border-bottom: 1px solid #ced0d4 !important;
+}
+body.light-mode .rk .t {
+  color: #050505 !important;
+}
+body.light-mode .rk .t small {
+  color: #65676b !important;
+}
+body.light-mode .rk .n {
+  color: #b45309 !important; /* Angka ranking jadi emas gelap */
+}
+
+/* --- 3. Teks di atas Video (Hero) --- */
+/* Tetap putih, tapi bayangan dibuat lebih tebal dan gelap */
+body.light-mode .hero h1 {
+  color: #ffffff !important;
+  text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0,0,0,0.5) !important;
+}
+body.light-mode .hero p {
+  color: #ffffff !important;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* --- 4. Tombol di Halaman Detail --- */
+body.light-mode .det-info .btn {
+  background-color: #050505 !important;
+  color: #ffffff !important;
+}
+/* Tombol Watchlist di halaman detail */
+.hero-actions form {
+  display: inline-block;
+  margin: 0;
+}
+.trailer-container h3 {
+  font-family: "Cinzel", serif;
+  font-size: 1.4rem;
+  color: #f1c40f;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--ln);
+  padding-bottom: 8px;
+}
+
+/* Penyesuaian di Mode Terang */
+body.light-mode .trailer-container h3 {
+  color: #b45309 !important;
+  border-bottom: 1px solid #ced0d4 !important;
+}
+body.light-mode .trailer-container > div {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
 }

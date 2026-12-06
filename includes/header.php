@@ -23,6 +23,12 @@ $title = $title ?? 'PILEM LIST';
     <a href="<?= $base ?>genre.php" class="<?= $page === 'genre' ? 'on' : '' ?>">Genre</a>
   </nav>
     <div class="spacer"></div>
+    <form class="search-form" action="<?= $base ?>search.php" method="GET">
+    <input type="text" name="q" placeholder="Cari film..." value="<?= isset($_GET['q']) ? e($_GET['q']) : '' ?>">
+    <button type="submit" aria-label="Cari">
+      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </button>
+  </form>
 
   <!-- --- MULAI DROPDOWN PROFIL --- -->
   <?php if (is_logged_in()): ?>
@@ -39,7 +45,7 @@ $title = $title ?? 'PILEM LIST';
           <a href="<?= $base ?>admin/index.php">Kelola Film (Admin)</a>
         <?php endif; ?>
           <a href="<?= $base ?>pengaturan.php">Pengaturan Akun</a>
-        <a href="#">Daftar Tontonan</a>
+        <a href="<?= $base ?>watchlist.php">Watchlist</a>
          <a href="#" id="themeToggle">
           <span id="themeIcon">🌙</span> <span id="themeText">Mode Gelap</span>
         </a>

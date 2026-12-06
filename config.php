@@ -35,7 +35,19 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS films (
     poster_url TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 )");
-
+$cols = array_column($pdo->query("PRAGMA table_info(films)")->fetchAll(), 'name');
+if (!in_array('trailer_url', $cols, true)) {
+    $pdo->exec("ALTER TABLE films ADD COLUMN trailer_url TEXT");
+}
+$pdo->exec("CREATE TABLE IF NOT EXISTS watchlist (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    film_id INTEGER NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, film_id),
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    FOREIGN KEY(film_id) REFERENCES films(id)
+)");
 // Migrasi: tambah kolom role jika database lama belum punya
 $cols = array_column($pdo->query("PRAGMA table_info(users)")->fetchAll(), 'name');
 if (!in_array('role', $cols, true)) {
