@@ -48,6 +48,11 @@ $pdo->exec("CREATE TABLE IF NOT EXISTS watchlist (
     FOREIGN KEY(user_id) REFERENCES users(id),
     FOREIGN KEY(film_id) REFERENCES films(id)
 )");
+// Pengaturan situs (key-value), dipakai antara lain untuk film teaser di Home
+$pdo->exec("CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT
+)");
 // Migrasi: tambah kolom role jika database lama belum punya
 $cols = array_column($pdo->query("PRAGMA table_info(users)")->fetchAll(), 'name');
 if (!in_array('role', $cols, true)) {
@@ -81,6 +86,23 @@ if ((int)$pdo->query("SELECT COUNT(*) FROM films")->fetchColumn() === 0) {
 }
 
 // ---------- Fungsi bantu ----------
+function get_setting($key, $default = null) {
+    global $pdo;
+    $st = $pdo->prepare("SELECT value FROM settings WHERE key = ?");
+    $st->execute([$key]);
+    $v = $st->fetchColumn();
+    return $v === false ? $default : $v;
+}
+function set_setting($key, $value) {
+    global $pdo;
+    if ($value === null) {
+        $pdo->prepare("DELETE FROM settings WHERE key = ?")->execute([$key]);
+        return;
+    }
+    $pdo->prepare("INSERT INTO settings (key, value) VALUES (?, ?)
+                   ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+        ->execute([$key, (string)$value]);
+}
 function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 
 function csrf_token() {

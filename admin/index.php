@@ -11,6 +11,7 @@ if ($q !== '') {
 } else {
     $films = $pdo->query("SELECT * FROM films ORDER BY id ASC")->fetchAll();
 }
+$heroId = (int)get_setting('hero_film_id', 0);
 $f = flash();
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -125,6 +126,22 @@ require __DIR__ . '/../includes/header.php';
   border-color: #dc2626 !important;
 }
 .kelola .aksi-wrap .ab-hapus:hover { background: #ef4444 !important; }
+.kelola .aksi-wrap .ab-teaser {
+  background: rgba(34,197,94,.15) !important;
+  color: #4ade80 !important;
+  border-color: #22c55e !important;
+}
+.kelola .badge-teaser {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: #f1c40f; color: #111; vertical-align: middle;
+}
+.kelola .hero-info {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 20px; padding: 12px 16px; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
+}
+.kelola .hero-info form { margin: 0; }
 </style>
 
 <div class="page wide kelola">
@@ -134,6 +151,24 @@ require __DIR__ . '/../includes/header.php';
   </div>
 
   <?php if ($f): ?><div class="alert <?= e($f['type']) ?>"><?= e($f['msg']) ?></div><?php endif; ?>
+
+  <div class="hero-info">
+    <span>
+      Teaser Home:
+      <?php if ($heroId): ?>
+        <strong>pilihan admin</strong> (ditandai badge “Teaser” di tabel)
+      <?php else: ?>
+        <strong>otomatis</strong> – memakai film dengan rating tertinggi
+      <?php endif; ?>
+    </span>
+    <?php if ($heroId): ?>
+    <form method="post" action="hero.php">
+      <?= csrf_field() ?>
+      <input type="hidden" name="id" value="0">
+      <button class="btn g" type="submit">Kembalikan ke otomatis</button>
+    </form>
+    <?php endif; ?>
+  </div>
 
   <form class="search" method="get">
     <input type="search" name="q" placeholder="Cari judul atau genre…" value="<?= e($q) ?>">
@@ -149,7 +184,7 @@ require __DIR__ . '/../includes/header.php';
       <?php foreach ($films as $r): ?>
         <tr>
           <td><?= (int)$r['id'] ?></td>
-          <td class="ttl"><?= e($r['title']) ?></td>
+          <td class="ttl"><?= e($r['title']) ?><?php if ((int)$r['id'] === $heroId): ?><span class="badge-teaser">Teaser</span><?php endif; ?></td>
           <td><?= e($r['genre']) ?></td>
           <td>★ <?= e($r['rating']) ?></td>
           <td><?= e($r['year']) ?></td>
@@ -157,6 +192,13 @@ require __DIR__ . '/../includes/header.php';
             <div class="aksi-wrap">
               <a class="ab ab-lihat" href="../film.php?id=<?= (int)$r['id'] ?>">Lihat</a>
               <a class="ab ab-edit" href="form.php?id=<?= (int)$r['id'] ?>">Edit</a>
+              <?php if ((int)$r['id'] !== $heroId): ?>
+              <form method="post" action="hero.php">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+                <button class="ab ab-teaser" type="submit">Jadikan teaser</button>
+              </form>
+              <?php endif; ?>
               <form method="post" action="delete.php" onsubmit="return confirm('Hapus film ini?')">
                 <?= csrf_field() ?>
                 <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
